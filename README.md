@@ -1,6 +1,6 @@
 # CIS - Ansible-Docker
 
-[![Ansible Lint](https://github.com/MVladislav/ansible-docker/actions/workflows/ansible-lint.yml/badge.svg)](https://github.com/MVladislav/ansible-docker/actions/workflows/ansible-lint.yml)
+[![Quality checks](https://github.com/MVladislav/ansible-docker/actions/workflows/quality.yml/badge.svg)](https://github.com/MVladislav/ansible-docker/actions/workflows/quality.yml)
 [![Ansible Molecule Test](https://github.com/MVladislav/ansible-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/MVladislav/ansible-docker/actions/workflows/ci.yml)
 
 - [CIS - Ansible-Docker](#cis---ansible-docker)
@@ -24,13 +24,13 @@ While this role can help mitigate common security risks, it is essential to tail
 
 Based on **[CIS Docker Benchmark v1.9.0](https://downloads.cisecurity.org/#/)**.
 
-Tested with:
+Molecule CI scenarios:
 
 - Ubuntu 22.04
-- Ubuntu 23.04
 - Ubuntu 24.04
-- Ubuntu 25.04
 - Ubuntu 26.04
+
+CI runs each listed scenario. Run these scenarios locally before applying role changes to real hosts.
 
 | root                                   | rootless                                       |
 | :------------------------------------- | :--------------------------------------------- |
@@ -309,7 +309,7 @@ Example usage can be found also [here](https://github.com/MVladislav/ansible-env
 
 ## License
 
-MIT
+MIT. See [LICENCE](LICENCE).
 
 ---
 

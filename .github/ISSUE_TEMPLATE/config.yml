@@ -1,12 +1,12 @@
 ---
 blank_issues_enabled: false
 contact_links:
-  - name: 🤔 I have a question or need support
+  - name: "💬 Questions and support"
     url: https://github.com/MVladislav/ansible-docker/discussions
-    about: This issue tracker is for bugs only, not general support questions. Please refer to our Discussions.
-  - name: 🚀 Feature Request
+    about: Use Discussions for questions and general support.
+  - name: "🚀 Feature request"
     url: https://github.com/MVladislav/ansible-docker/discussions/new?category=feature-requests
-    about: Remember to search for existing feature requests and "up-vote" any you like.
-  - name: 🔒 Report a Security Vulnerability
+    about: Search existing discussions before opening a feature request.
+  - name: "🔒 Report a security vulnerability"
     url: https://github.com/MVladislav/ansible-docker/security/advisories
-    about: If you believe you have found a security vulnerability, please report it here.
+    about: Report vulnerabilities privately through GitHub Security Advisories.

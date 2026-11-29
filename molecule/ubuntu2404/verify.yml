@@ -1,0 +1,31 @@
+---
+- name: Verify Docker hardening
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Stat Docker daemon configuration
+      ansible.builtin.stat:
+        path: /etc/docker/daemon.json
+      register: docker_daemon_file
+
+    - name: Assert Docker daemon configuration permissions
+      ansible.builtin.assert:
+        that:
+          - docker_daemon_file.stat.exists
+          - docker_daemon_file.stat.mode == "0640"
+        fail_msg: /etc/docker/daemon.json is missing or has unexpected permissions.
+
+    - name: Read Docker daemon configuration
+      ansible.builtin.slurp:
+        src: /etc/docker/daemon.json
+      register: docker_daemon_raw
+
+    - name: Decode Docker daemon configuration
+      ansible.builtin.set_fact:
+        docker_daemon_config: "{{ docker_daemon_raw.content | b64decode | from_json }}"
+
+    - name: Assert the configured Docker data root
+      ansible.builtin.assert:
+        that:
+          - docker_daemon_config["data-root"] == "/var/lib/docker"
+        fail_msg: Docker daemon configuration does not set the expected data root.
